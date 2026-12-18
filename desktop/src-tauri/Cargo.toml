@@ -1,0 +1,29 @@
+[package]
+name = "esp32-kvm"
+version = "0.1.0"
+description = "Local setup and firmware management for ESP32 KVM"
+authors = ["Gabriel Max <3283719+dev-zetta@users.noreply.github.com>"]
+license = "GPL-3.0-only"
+repository = "https://github.com/dev-zetta/esp32-kvm"
+homepage = "https://github.com/dev-zetta/esp32-kvm"
+edition = "2024"
+rust-version = "1.95"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+serde_json = "1"
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+espflash = { version = "=4.7.0", default-features = false, features = ["serialport"] }
+serialport = "4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]
+
+[profile.release]
+strip = true

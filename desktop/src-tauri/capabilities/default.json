@@ -1,0 +1,6 @@
+{
+  "identifier": "desktop",
+  "description": "Allow the packaged setup window to listen for firmware progress.",
+  "windows": ["main"],
+  "permissions": ["core:event:allow-listen", "core:event:allow-unlisten"]
+}

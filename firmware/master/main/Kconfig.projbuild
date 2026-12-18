@@ -1,0 +1,6 @@
+menu "Wireless KVM"
+config KVM_RGB_PIN
+    int "Onboard WS2812 GPIO (-1 disables, typical 38 or 48)"
+    range -1 48
+    default 48
+endmenu

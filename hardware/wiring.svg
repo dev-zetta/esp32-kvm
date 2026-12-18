@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="760" viewBox="0 0 1180 760">
+  <title>ESP32 KVM master wiring</title>
+  <desc>ESP32-S3 GPIO17 to companion RX16, GPIO18 from TX17. GPIO19 and 20 to USB data minus and plus. GPIO6 to switch to ground. A dedicated switch supplies USB-A VBUS. All ground references inside the master are common.</desc>
+  <style>
+    text{font-family:Inter,"DejaVu Sans",sans-serif;fill:#17243c;font-size:15px}
+    .title{font-size:30px;font-weight:700;letter-spacing:-.8px}.sub{fill:#4c5f78}.small{font-size:13px;fill:#4c5f78}
+    .tag{font-size:12px;font-weight:700;letter-spacing:1.6px;fill:#5045bc}
+    .h{font-size:19px;font-weight:700}.pin{font-family:"DejaVu Sans Mono",monospace;font-size:14px;font-weight:600}
+    .box{fill:#fff;stroke:#c8d2df;stroke-width:1.4}.end{text-anchor:end}.mid{text-anchor:middle}
+    .gnd{stroke:#63768b}.data{stroke:#087c84}.power{stroke:#be4b39}.logic{stroke:#6554d7}
+    .wire{stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  </style>
+  <rect width="1180" height="760" fill="#f5f7fb"/>
+  <text x="40" y="52" class="title">Master wiring</text>
+  <text x="40" y="80" class="sub">ESP32 KVM   /   Bench revision 1   /   Match signal names to your board’s pinout</text>
+  <text x="1140" y="52" class="tag end">3.3 V LOGIC   ·   5 V USB POWER</text>
+  <rect class="box" x="40" y="112" width="1100" height="80" rx="12"/>
+  <text class="tag" x="61" y="138">REGULATED 5 V SUPPLY   /   3 A TOTAL</text>
+  <text x="61" y="168">1   Micro-B on companion</text>
+  <text x="459" y="168">2   USB-C on UART port</text>
+  <text x="844" y="168">3   Pigtail to J1 + and −</text>
+  <g class="wire power"><path d="M183 192V236M590 192V236M996 192V236"/></g>
+  <rect class="box" x="40" y="236" width="286" height="238" rx="12"/>
+  <rect x="423" y="236" width="334" height="362" rx="12" fill="#fff" stroke="#8479e1" stroke-width="2"/>
+  <rect class="box" x="850" y="236" width="290" height="126" rx="12"/>
+  <rect class="box" x="850" y="425" width="290" height="173" rx="12"/>
+  <text x="60" y="265" class="tag">BLUETOOTH COMPANION</text>
+  <text x="60" y="293" class="h">ESP32-DevKitC-32E</text>
+  <text x="60" y="318" class="small">Classic HID + BLE</text>
+  <text x="60" y="451" class="small">UART2   /   921600 baud</text>
+  <text x="443" y="265" class="tag">MASTER   /   UART PORT FOR SETUP</text>
+  <text x="443" y="293" class="h">ESP32-S3-WROOM-1</text>
+  <text x="443" y="318" class="small">N16R8   /   Wi-Fi access point + USB host</text>
+  <g class="wire logic"><path d="M326 350H423M326 382H423M337 344l-9 6 9 6M412 376l9 6-9 6"/></g>
+  <path class="wire gnd" d="M326 414H423"/>
+  <text x="307" y="355" class="pin end">RX  16</text><text x="443" y="355" class="pin">17  TX</text>
+  <text x="307" y="387" class="pin end">TX  17</text><text x="443" y="387" class="pin">18  RX</text>
+  <text x="307" y="419" class="pin end">GND</text><text x="443" y="419" class="pin">GND</text>
+  <text x="868" y="263" class="tag">USB POWER SWITCH</text>
+  <text x="868" y="288" class="h">TPS2051CDBVEVM-636</text>
+  <text x="868" y="312" class="small">J3 open to enable   /   500 mA rated</text>
+  <text x="892" y="345" class="pin">J2 +</text><text x="1050" y="345" class="pin">J2 −</text>
+  <path class="wire power" d="M910 362V425"/><path class="wire gnd" d="M1070 362V425"/>
+  <text x="910" y="447" class="pin mid">VBUS</text><text x="1070" y="447" class="pin mid">GND</text>
+  <path class="wire data" d="M757 472H850M757 504H850"/>
+  <path class="wire gnd" d="M757 536H850"/>
+  <text x="737" y="477" class="pin end">19  USB D−</text><text x="869" y="477" class="pin">D−</text>
+  <text x="737" y="509" class="pin end">20  USB D+</text><text x="869" y="509" class="pin">D+</text>
+  <text x="737" y="541" class="pin end">GND</text><text x="869" y="541" class="pin">GND</text>
+  <text x="1120" y="492" class="h end">USB-A socket</text><text x="1120" y="515" class="small end">BOB-12700</text>
+  <text x="868" y="576" class="sub">Connect to powered hub upstream</text>
+  <text x="443" y="576" class="small">Leave native USB-C empty on the master.</text>
+  <rect class="box" x="40" y="502" width="286" height="96" rx="12"/>
+  <text class="tag" x="60" y="530">PUSHBUTTON</text><text x="60" y="556" class="small">Normally open</text>
+  <text x="307" y="533" class="pin end">A</text><text x="307" y="571" class="pin end">B</text>
+  <path class="wire logic" d="M326 528H423"/><path class="wire gnd" d="M326 566H391V550H423"/>
+  <text x="443" y="533" class="pin">6</text><text x="443" y="555" class="pin">GND</text>
+  <rect x="40" y="632" width="1100" height="92" rx="12" fill="#e9eef8"/>
+  <text x="60" y="663" class="tag">BEFORE CONNECTING THE HUB</text>
+  <text x="60" y="690">Verify polarity and 5 V at the breakout. Check for hub backfeed. Keep the two data wires short and twisted together.</text>
+  <text x="60" y="711" class="small">The two GND labels on the USB-A socket refer to the same contact. Never connect VBUS to an ESP GPIO or 3V3.</text>
+</svg>

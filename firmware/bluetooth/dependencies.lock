@@ -1,0 +1,20 @@
+dependencies:
+  badgeteam/hid-host:
+    component_hash: e0efc9cf2ae713e37d4bf928dd683abcd1e0b29ec258926ad53550f513bfe00b
+    dependencies:
+    - name: idf
+      require: private
+      version: '>=5.3'
+    source:
+      registry_url: https://components.espressif.com/
+      type: service
+    version: 0.4.0
+  idf:
+    source:
+      type: idf
+    version: 5.5.2
+direct_dependencies:
+- badgeteam/hid-host
+manifest_hash: 2a46b1dce98a1f0a536bfd7494a0f9ffdacd5e9bfb53e8ad6a4600764cd7bcc7
+target: esp32
+version: 2.0.0
